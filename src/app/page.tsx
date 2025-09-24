@@ -1,103 +1,144 @@
-import Image from "next/image";
-
-export default function Home() {
+ export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
+    <main style={{ fontFamily: "Arial, sans-serif", background: "#f2f2f2" }}>
+      {/* Top Navbar */}
+      <header
+        style={{
+          background: "#ff6f00",
+          color: "#fff",
+          padding: "15px 30px",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
+        <h1 style={{ fontSize: "28px", fontWeight: "bold" }}>Daraz Clone</h1>
+        <input
+          type="text"
+          placeholder="Search in Daraz..."
+          style={{
+            padding: "10px",
+            borderRadius: "8px",
+            border: "none",
+            width: "300px",
+          }}
         />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+        <button
+          style={{
+            background: "#fff",
+            color: "#ff6f00",
+            padding: "10px 20px",
+            borderRadius: "8px",
+            fontWeight: "bold",
+            border: "none",
+            cursor: "pointer",
+          }}
+        >
+          🛒 Cart
+        </button>
+      </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      {/* Categories */}
+      <nav
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          gap: "20px",
+          padding: "20px",
+          background: "#fff",
+          borderBottom: "1px solid #ddd",
+        }}
+      >
+        <span style={{ cursor: "pointer" }}>📱 Mobiles</span>
+        <span style={{ cursor: "pointer" }}>👕 Fashion</span>
+        <span style={{ cursor: "pointer" }}>🏠 Home</span>
+        <span style={{ cursor: "pointer" }}>💻 Electronics</span>
+        <span style={{ cursor: "pointer" }}>🎮 Gaming</span>
+      </nav>
+
+      {/* Banner */}
+      <section
+        style={{
+          margin: "20px auto",
+          maxWidth: "1200px",
+          borderRadius: "12px",
+          overflow: "hidden",
+        }}
+      >
+        <img
+          src="https://icms-image.slatic.net/images/ims-web/80c48c79-915d-41b5-b87f-6db1c32a12d3.jpg"
+          alt="Daraz Banner"
+          style={{ width: "100%", borderRadius: "12px" }}
+        />
+      </section>
+
+      {/* Products Grid */}
+      <section
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+          gap: "20px",
+          maxWidth: "1200px",
+          margin: "20px auto",
+          padding: "0 20px",
+        }}
+      >
+        {[
+          { name: "iPhone 15 Pro", price: "Rs. 350,000", img: "https://dummyimage.com/300x200/000/fff&text=iPhone+15" },
+          { name: "Gaming Laptop", price: "Rs. 250,000", img: "https://dummyimage.com/300x200/222/fff&text=Laptop" },
+          { name: "Smart Watch", price: "Rs. 15,000", img: "https://dummyimage.com/300x200/444/fff&text=Smart+Watch" },
+          { name: "Men’s Jacket", price: "Rs. 5,000", img: "https://dummyimage.com/300x200/666/fff&text=Jacket" },
+          { name: "Bluetooth Speaker", price: "Rs. 7,500", img: "https://dummyimage.com/300x200/999/fff&text=Speaker" },
+          { name: "LED TV 55’’", price: "Rs. 120,000", img: "https://dummyimage.com/300x200/333/fff&text=LED+TV" },
+        ].map((item, i) => (
+          <div
+            key={i}
+            style={{
+              background: "#fff",
+              borderRadius: "12px",
+              boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
+              padding: "15px",
+              textAlign: "center",
+            }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+            <img
+              src={item.img}
+              alt={item.name}
+              style={{ width: "100%", borderRadius: "10px", marginBottom: "10px" }}
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+            <h3 style={{ fontSize: "18px", fontWeight: "bold" }}>{item.name}</h3>
+            <p style={{ fontSize: "16px", color: "#ff6f00", fontWeight: "bold" }}>
+              {item.price}
+            </p>
+            <button
+              style={{
+                marginTop: "10px",
+                padding: "10px 20px",
+                background: "#ff6f00",
+                color: "#fff",
+                border: "none",
+                borderRadius: "8px",
+                cursor: "pointer",
+              }}
+            >
+              Add to Cart
+            </button>
+          </div>
+        ))}
+      </section>
+
+      {/* Footer */}
+      <footer
+        style={{
+          background: "#203a43",
+          color: "#fff",
+          padding: "30px",
+          marginTop: "40px",
+          textAlign: "center",
+        }}
+      >
+        <p>© 2025 Daraz Clone by Shoaib. All Rights Reserved.</p>
       </footer>
-    </div>
+    </main>
   );
 }
